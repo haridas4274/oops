@@ -1,26 +1,24 @@
 <?php 
 
-// Method Overriding
-class Employee
+// Abstract Class
+abstract class Payment
 {
-    public $name = "Hari"; 
-    public function role()
+     public float $balance = 0;
+     abstract public function pay(float $amount);
+}
+
+class RazorPay extends Payment
+{
+    public function pay(float $amount)
     {
-        echo "Employee";
+        $this->balance += $amount; 
+        echo "Paid {$amount} using RazorPay";
     }
 }
 
-class Developer extends Employee
-{
-    public $name = "Das";
-    public function role()
-    {
-        echo "PHP Developer";
-    }
-}
+$payment = new RazorPay();
 
-$dev = new Developer();
+$payment->pay(1000);
 
-$dev->role();
 echo PHP_EOL;
-echo $dev->name;
+echo $payment->balance;
