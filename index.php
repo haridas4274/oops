@@ -1,17 +1,26 @@
 <?php 
 
-// Inheritance
+// Method Overriding
 class Employee
 {
-    public function work()
+    public $name = "Hari"; 
+    public function role()
     {
-        echo "Employee Working";
+        echo "Employee";
     }
 }
+
 class Developer extends Employee
 {
+    public $name = "Das";
+    public function role()
+    {
+        echo "PHP Developer";
+    }
 }
 
-$developer = new Developer();
+$dev = new Developer();
 
-$developer->work();
+$dev->role();
+echo PHP_EOL;
+echo $dev->name;
