@@ -1,0 +1,6 @@
+{
+  "watch": ["**/*.php"],
+  "ext": "php",
+  "exec": "cmd /c cls && php index.php",
+  "quiet": true
+}
