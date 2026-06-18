@@ -1,18 +1,14 @@
 <?php 
 
-// Class and Object
+// Constructor
 class User {
     public string $name;
     
-    public function setName(string $name):void{
-        $this->name = $name;
-    }
-    public function getName():string {
-        return $this->name;
+    public function __construct(string $name)
+    {
+        $this->name = $name; 
     }
 }
-
-$user = new User();
-$user->setName('Haridas');
-echo $user->getName();
+$user = new User('Haridas');
+echo $user->name;
 ?>
