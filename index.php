@@ -1,18 +1,24 @@
 <?php 
 
-// Class and Object
-class User {
-    public string $name;
-    
-    public function setName(string $name):void{
-        $this->name = $name;
+// Encapsulation: Hide data and access through methods.
+class BankAccount {
+    private float $balance = 0;
+
+    public function deposit(float $amount): void
+    {
+        $this->balance += $amount;
     }
-    public function getName():string {
-        return $this->name;
+
+    public function getBalance(): float
+    {
+        return $this->balance;
     }
 }
 
-$user = new User();
-$user->setName('Haridas');
-echo $user->getName();
+$account = new BankAccount();
+// $account->balance; //can't access directly
+
+$account->deposit(5000);
+
+echo $account->getBalance();
 ?>
