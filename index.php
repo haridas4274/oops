@@ -1,55 +1,37 @@
 <?php
 
-// Interface
-interface PaymentGateway
-{
-    public function pay(float $amount): void;
-}
+// megic methods
 
-class Stripe implements PaymentGateway
+class User
 {
-    public function pay(float $amount): void
+    public function __construct()
     {
-        echo "[Stripe API] Processing payment of $" . $amount . " securely." . PHP_EOL;
+        echo "Object Created";
+    }
+    public function __destruct()
+    {
+        echo "Object Destroyed";
     }
 }
 
-class RazorPay implements PaymentGateway
-{
-    public function pay(float $amount): void
-    {
-        echo "[RazorPay Dashboard] Processing payment of ₹" . $amount . " locally." . PHP_EOL;
+//  new User();
+// echo PHP_EOL;
+
+class Employee{
+    private array $data = [];
+
+    public function __set($property,string $value){
+        $this->data[$property] = $value;
+    }
+    public function __get($property){
+        return $property;
+    }
+    public function save(){
+        return $this->data;
     }
 }
+$emp = new Employee();
+$emp->name = "Haridas";
+$emp->email = "haridasnamakkal@gmail.com";
 
-
-class OrderProcessor
-{
-    private PaymentGateway $gateway;
-
-    public function __construct(PaymentGateway $gateway)
-    {
-        $this->gateway = $gateway;
-    }
-
-    public function checkout(float $totalAmount): void
-    {
-        echo "Order placed successfully! Initiating payment transfer..." . PHP_EOL;
-        
-        $this->gateway->pay($totalAmount);
-    }
-}
-
-
-
-$localGateway = new RazorPay();
-$order1 = new OrderProcessor($localGateway);
-$order1->checkout(450.00);
-
-echo PHP_EOL; 
-
-$globalGateway = new Stripe();
-$order2 = new OrderProcessor($globalGateway);
-$order2->checkout(19.99);
-
-echo PHP_EOL;
+print_r($emp->save());
